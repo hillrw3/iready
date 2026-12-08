@@ -1,0 +1,12 @@
+{
+  "name": "pip-math",
+  "private": true,
+  "type": "module",
+  "description": "First grade math practice tests and practice rounds, as an offline web app.",
+  "scripts": {
+    "test": "node tests/questions.test.mjs && node tests/voice.test.mjs && node tests/browser.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question gallery</title>
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/app.css">
+  <style>
+    body { padding: 20px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 20px; }
+    .tag { font: 700 14px system-ui; color: #475569; margin-bottom: 6px; }
+    .qcard { min-height: 0; }
+  </style>
+</head>
+<body>
+  <p>Every skill at every level, for checking the pictures. Add <code>?domain=geometry</code> to filter.</p>
+  <div class="gallery" id="g"></div>
+  <script type="module">
+    import { SKILLS, makeQuestion } from '../js/questions.js';
+    import { esc } from '../js/visuals.js';
+    const only = new URLSearchParams(location.search).get('domain');
+    const g = document.getElementById('g');
+    for (const s of SKILLS) {
+      if (only && s.domain !== only) continue;
+      for (let lv = s.levels[0]; lv <= s.levels[1]; lv++) {
+        const q = makeQuestion(s, lv);
+        let ans;
+        if (q.input.type === 'number') ans = '<div class="entry">' + q.answer + '</div>';
+        else {
+          const pics = q.input.options.some((o) => o.html);
+          const layout = q.input.layout || (pics ? 'grid' : 'row');
+          const long = !pics && q.input.options.some((o) => o.label.length > 5);
+          ans = `<div class="choices ${layout} n${q.input.options.length}${long ? ' long' : ''}${pics ? ' pics' : ''}" style="--n:${q.input.options.length}">` +
+            q.input.options.map((o) => `<div class="choice${o.html ? ' pic' : ''}${o.value === q.answer ? ' correct' : ''}">${o.html || esc(o.label)}</div>`).join('') + '</div>';
+        }
+        const el = document.createElement('div');
+        el.innerHTML = `<div class="tag">${s.domain} / ${s.id} / level ${lv}</div><section class="qcard${q.long ? ' long' : ''}"><h2 class="prompt">${q.prompt}</h2><div class="qwork">${q.visual ? `<div class="visual">${q.visual}</div>` : ''}<div class="answer">${ans}</div></div></section>`;
+        g.appendChild(el);
+      }
+    }
+    document.body.dataset.ready = '1';
+  </script>
+</body>
+</html>

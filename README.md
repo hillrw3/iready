@@ -44,7 +44,7 @@ A 1st grade math practice app for iPad and iPhone. It's built to feel like the a
 
 ## How do I get it on the iPad?
 
-It's live at https://hillrw3.github.io/pip-math/. Open that in Safari on the iPad and skip to step 3.
+It's live at https://hillrw3.github.io/iready/. Open that in Safari on the iPad and skip to step 3.
 
 The app needs to be served over HTTPS for offline mode to work. Any free static host does the job.
 
